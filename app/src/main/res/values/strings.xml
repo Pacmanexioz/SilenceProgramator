@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Silence Programer</string>
+    <string name="app_name">Ring App</string>
     <string name="home">Inicio</string>
     <string name="activate">Activar Modo Silencio</string>
     <string name="deactivate">Desactivar Modo Silencio</string>

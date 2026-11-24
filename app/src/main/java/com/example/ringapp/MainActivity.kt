@@ -1,6 +1,10 @@
  package com.example.ringapp
 
+import android.app.NotificationManager
+import android.content.Intent
+import android.media.AudioManager
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Button
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -22,10 +26,22 @@ class MainActivity : AppCompatActivity() {
         val btnOff = findViewById<Button>(R.id.off)
 
         btnOn.setOnClickListener {
-            Toast.makeText(this, "Activado", Toast.LENGTH_SHORT).show()
-        }
+            toggleMode(AudioManager.RINGER_MODE_SILENT);
+        };
         btnOff.setOnClickListener {
-            Toast.makeText(this, "Desactivado", Toast.LENGTH_SHORT).show()
+            toggleMode(AudioManager.RINGER_MODE_NORMAL);
+        };
+    }
+    private fun toggleMode(mode: Int){
+        val notificationManager = getSystemService(NotificationManager::class.java);
+        if(!notificationManager.isNotificationPolicyAccessGranted){
+            val intent = Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS);
+            startActivity(intent);
+            return
+        }
+        else{
+            val audioManager = getSystemService(AUDIO_SERVICE) as AudioManager;
+            audioManager.ringerMode = mode
         }
     }
 }
