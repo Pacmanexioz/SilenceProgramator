@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- General colors of the app -->
     <color name="black">#000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="Background">#222</color>
@@ -9,4 +10,8 @@
     <color name="Header">#FA5300</color>
     <color name="Button">#FF5722</color>
     <color name="Switch">#FF9800</color>
+
+     <!-- Colors of Week Days view -->
+    <color name="DayInactiveBorder">#4DFFFFFF</color>
+    <color name="DayInactiveText">#80FFFFFF</color>
 </resources>
