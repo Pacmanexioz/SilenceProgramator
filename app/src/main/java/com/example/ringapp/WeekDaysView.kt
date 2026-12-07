@@ -1,59 +1,69 @@
 package com.example.ringapp
 
-import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.content.Context
+import android.graphics.Typeface
+import android.util.AttributeSet
+import android.view.Gravity
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.core.view.marginEnd
+import androidx.resourceinspection.annotation.Attribute
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+class WeekDaysView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : LinearLayout(context, attrs, defStyleAttr) {
 
-/**
- * A simple [Fragment] subclass.
- * Use the [WeekDaysView.newInstance] factory method to
- * create an instance of this fragment.
- */
-class WeekDaysView : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+    private val labels = listOf("L", "M", "M", "J", "V", "S", "D")
+    private val dayViews = mutableListOf<TextView>()
+    private val interactive: Boolean
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    var onDaysChanged: ((Set<Int>) -> Unit)? = null
+
+    var selectedDays: Set<Int>
+        get() = dayViews.withIndex()
+            .filter { it.value.isSelected }
+            .map { it.index + 1 }
+            .toSet()
+        set(value) {
+            dayViews.forEachIndexed { i, view -> view.isSelected = (i + 1) in value }
         }
-    }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_week_days_view, container, false)
-    }
+    init {
+        orientation = HORIZONTAL
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment WeekDaysView.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            WeekDaysView().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
+        val a = context.obtainStyledAttributes(attrs, R.styleable.WeekDaysView)
+        val size = a.getDimensionPixelSize(R.styleable.WeekDaysView_daySize, dp(26))
+        val gap = a.getDimensionPixelSize(R.styleable.WeekDaysView_dayGap, dp(5))
+        interactive = a.getBoolean(R.styleable.WeekDaysView_interactive, false)
+        a.recycle()
+
+        labels.forEachIndexed { index, label ->
+            val day = TextView(context).apply {
+                text = label
+                gravity = Gravity.CENTER
+                textSize = 11f
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                setTextColor(ContextCompat.getColorStateList(context, R.color.DayInactiveText))
+                setBackgroundResource(R.drawable.bg_week_days_circle)
+                layoutParams = LayoutParams(size, size).apply {
+                    if (index < labels.lastIndex) marginEnd = gap
+                }
+                if (interactive) {
+                    setOnClickListener {
+                        it.isSelected = !it.isSelected
+                        onDaysChanged?.invoke(selectedDays)
+                    }
                 }
             }
+            dayViews.add(day)
+            addView(day)
+        }
+
+        if (isInEditMode) selectedDays = setOf(1, 2, 3, 4, 5)
     }
+
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 }
