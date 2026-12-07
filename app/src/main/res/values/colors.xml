@@ -9,7 +9,6 @@
     <color name="Text">#E4E4E4</color>
     <color name="Header">#FA5300</color>
     <color name="Button">#FF5722</color>
-    <color name="Switch">#FF9800</color>
 
      <!-- Colors of Week Days view -->
     <color name="DayInactiveBorder">#4DFFFFFF</color>
@@ -18,6 +17,7 @@
 
     <!-- Colors For Card -->
     <color name="CardBackground">#14FFFFFF</color>
+    <color name="SwitchTrackOn">#FF5722</color>
     <color name="SwitchTrackOff">#40FFFFFF</color>
     <color name="TextSoft">#D9FFFFFF</color>
     <color name="IconSoft">#B3FFFFFF</color>
