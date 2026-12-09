@@ -6,10 +6,11 @@
     android:id="@+id/scheduleLayout"
     tools:context=".ScheduleFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="wrap_content"
+        android:layout_margin="15dp">
+        <include layout="@layout/item_schedule_card" />
+    </LinearLayout>
 
 </FrameLayout>
