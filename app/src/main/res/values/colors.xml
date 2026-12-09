@@ -22,4 +22,8 @@
     <color name="SwitchTrackOff">#40FFFFFF</color>
     <color name="TextSoft">#D9FFFFFF</color>
     <color name="IconSoft">#B3FFFFFF</color>
+
+    <!-- Notification colors -->
+    <color name="BannerBackground">#26FF5722</color>
+    <color name="TextMuted">#99FFFFFF</color>
 </resources>
