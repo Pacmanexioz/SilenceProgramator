@@ -12,5 +12,11 @@
     <fragment android:id="@+id/scheduleLayout"
         android:name="com.example.ringapp.ScheduleFragment">
     </fragment>
+    <fragment
+        android:id="@+id/setCronogramFragment"
+        android:name="com.example.ringapp.setCronogram"
+        android:label="SetCronogramFragment"
+        tools:layout="@layout/fragment_set_cronogram">
+    </fragment>
 
 </navigation>
