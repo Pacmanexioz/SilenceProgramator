@@ -1,6 +1,6 @@
 package com.example.ringapp
 
-class Cronogram(
+data class Cronogram(
     val id: Long,
     val name: String,
     val days: Set<Int>,

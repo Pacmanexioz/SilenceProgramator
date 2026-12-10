@@ -1,6 +1,9 @@
 package com.example.ringapp
 
+import android.app.NotificationManager
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,9 +29,11 @@ class setCronogram : Fragment() {
     private lateinit var tvStartTime: TextView
     private lateinit var tvEndTime: TextView
     private lateinit var tvSummary: TextView
-    private lateinit var swictActive: SwitchCompat
+    private lateinit var switchActive: SwitchCompat
     private  var startMinutes = 0 * 60
     private var endMinutes = 12 * 60
+
+    private var editingId = NEW_ID
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -47,9 +52,24 @@ class setCronogram : Fragment() {
         tvStartTime = view.findViewById(R.id.tvStartTime)
         tvEndTime = view.findViewById(R.id.tvEndTime)
         tvSummary = view.findViewById(R.id.tvSummary)
-        swictActive = view.findViewById(R.id.switchActive)
+        switchActive = view.findViewById(R.id.switchActive)
 
-        weekDays.selectedDays =  WORKDAYS
+        val id = arguments?.getLong(ARG_ID, NEW_ID) ?: NEW_ID
+        val existing = if (id != NEW_ID) {
+            CronogramRepository(requireContext()).getAll().firstOrNull { it.id == id }
+        } else null
+
+        if (existing != null) {
+            editingId = existing.id
+            etName.setText(existing.name)
+            weekDays.selectedDays = existing.days
+            startMinutes = existing.startMinutes
+            endMinutes = existing.endMinutes
+            switchActive.isChecked = existing.active
+            view.findViewById<TextView>(R.id.tvFormTitle).text = "Editar cronograma"
+        } else {
+            weekDays.selectedDays = WORKDAYS
+        }
         weekDays.onDaysChanged = { refresh() }
 
         chipWorkDays.setOnClickListener {
@@ -64,6 +84,7 @@ class setCronogram : Fragment() {
         tvEndTime.setOnClickListener {
             pickTime("Hasta", endMinutes) {endMinutes = it; refresh()}
         }
+
 
         view.findViewById<View>(R.id.btnClose).setOnClickListener {
             goBack()
@@ -96,14 +117,21 @@ class setCronogram : Fragment() {
         }
         CronogramRepository(requireContext()).save(
             Cronogram (
-                id = System.currentTimeMillis(),
+                id = if (editingId == NEW_ID) System.currentTimeMillis() else editingId,
                 name = name,
                 days = days,
                 startMinutes = startMinutes,
                 endMinutes = endMinutes,
-                active = swictActive.isChecked
+                active = switchActive.isChecked
             )
         )
+          ScheduleEngine.sync(requireContext())
+
+          val nm = requireContext().getSystemService(NotificationManager::class.java)
+          if (!nm.isNotificationPolicyAccessGranted) {
+              Toast.makeText(context, "Activa el acceso a No molestar para que RingApp pueda silenciar el teléfono", Toast.LENGTH_SHORT).show()
+              startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
+          }
         goBack()
     }
     private fun pickTime(
@@ -129,12 +157,6 @@ class setCronogram : Fragment() {
         tvStartTime.text = formatTime(startMinutes)
         tvEndTime.text = formatTime(endMinutes)
         tvSummary.text = buildSummary(days)
-    }
-    private fun  formatTime(minutes: Int): String{
-        val hour = minutes/60
-        val hour12 = if (hour % 12 == 0) 12 else hour % 12
-        val suffix = if (hour < 12) "AM" else "PM"
-        return String.format(Locale.US, "%d:%02d %s", hour12, minutes % 60, suffix)
     }
     private fun buildSummary(days: Set<Int>): String {
         if (days.isEmpty()) return "Elige al menos un día para programar el silencio."
@@ -165,5 +187,7 @@ class setCronogram : Fragment() {
         private val DAY_NAMES = listOf(
             "lunes", "martes", "miércoles", "jueves", "viernes", "sábados", "domingos"
         )
+        const val ARG_ID = "cronogramId"
+        private const val NEW_ID = -1L
         }
 }
