@@ -4,15 +4,6 @@
     <string name="activate">Activar Modo Silencio</string>
     <string name="deactivate">Desactivar Modo Silencio</string>
     <string name="scheduleTitle">Programar un horario</string>
-    <string-array name="weekDays">
-        <item>Lunes</item>
-        <item>Martes</item>
-        <item>Miércoles</item>
-        <item>Jueves</item>
-        <item>Viernes</item>
-        <item>Sábado</item>
-        <item>Domingo</item>
-    </string-array>
     <string-array name="dayTime">
         <item>AM</item>
         <item>PM</item>
