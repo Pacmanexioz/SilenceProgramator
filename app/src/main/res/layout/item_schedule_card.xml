@@ -22,8 +22,7 @@
         android:textSize="15sp"
         app:layout_constraintEnd_toStartOf="@+id/switchActive"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:text="Work">
+        app:layout_constraintTop_toTopOf="parent">
     </TextView>
 
     <androidx.appcompat.widget.SwitchCompat
@@ -79,7 +78,6 @@
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Edit a Schedule"
             android:src="@drawable/ic_edit"
             app:tint="@color/IconSoft" />
 
@@ -88,7 +86,6 @@
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Delete a Schedule"
             android:src="@drawable/ic_delete"
             app:tint="@color/IconSoft" />
     </LinearLayout>
