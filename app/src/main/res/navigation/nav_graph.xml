@@ -3,14 +3,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph.xml"
-    app:startDestination="@id/homeLayout">
-
-    <fragment android:id="@+id/homeLayout"
-        android:name="com.example.ringapp.HomeFragment">
-    </fragment>
+    app:startDestination="@id/scheduleLayout">
 
     <fragment android:id="@+id/scheduleLayout"
         android:name="com.example.ringapp.ScheduleFragment">
+    </fragment>
+
+    <fragment
+        android:id="@+id/setCronogramFragment"
+        android:name="com.example.ringapp.setCronogram"
+        android:label="SetCronogramFragment"
+        tools:layout="@layout/fragment_set_cronogram">
     </fragment>
 
 </navigation>

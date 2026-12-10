@@ -29,8 +29,6 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
             insets
         }
         val navBar = supportFragmentManager.findFragmentById(R.id.fragment_container) as NavHostFragment;
-        val bottomNavBar = findViewById<BottomNavigationView>(R.id.bottom_nav);
-        bottomNavBar.setupWithNavController(navBar.navController);
-
+        ScheduleEngine.sync(this)
     }
 }

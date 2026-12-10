@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="WeekDaysView">
+        <attr name="daySize" format="dimension"></attr>
+        <attr name="dayGap" format="dimension"></attr>
+        <attr name="interactive" format="boolean"></attr>
+    </declare-styleable>
+</resources>
